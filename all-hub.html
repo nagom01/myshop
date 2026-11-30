@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All-In-One Shop | 제휴·파트너스 안내샵</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome 아이콘 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .aspect-card { aspect-ratio: 9 / 12; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-[#f8fafc] text-gray-800 font-sans antialiased">
+
+  <!-- 1. 헤더 (로고, 검색창, 즐겨찾기) -->
+  <header class="sticky top-0 z-40 bg-white border-b border-gray-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- 로고 -->
+      <div>
+        <h1 class="text-xl md:text-2xl font-black text-blue-600 tracking-tight cursor-pointer" onclick="filterCategory('전체')">
+          All-In-One Shop
+        </h1>
+        <p class="text-xs text-gray-500 font-semibold tracking-tighter">제휴·파트너스 안내샵</p>
+      </div>
+
+      <!-- 상품 검색창 -->
+      <div class="flex-1 max-w-sm mx-2">
+        <div class="relative">
+          <input type="text" id="searchInput" placeholder="상품명 또는 키워드 검색..." 
+            class="w-full pl-9 pr-3 py-1.5 text-xs md:text-sm border border-gray-300 rounded-full focus:outline-none focus:border-blue-500 bg-gray-50">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-gray-400 text-xs"></i>
+        </div>
+      </div>
+
+      <!-- 즐겨찾기 -->
+      <button onclick="bookmarkSite()" class="flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 bg-amber-50 text-amber-700 border border-amber-200 rounded-full hover:bg-amber-100 transition shadow-sm">
+        <i class="fa-solid fa-star text-amber-500"></i>
+        <span>즐겨찾기</span>
+      </button>
+    </div>
+
+    <!-- ★ 내 직영 코너 유입 배너 바 (일상공구 / 렌탈공구 / 미개봉위탁) -->
+    <div class="bg-gradient-to-r from-blue-700 via-indigo-700 to-blue-800 text-white text-xs py-2 px-4 shadow-inner">
+      <div class="max-w-6xl mx-auto flex items-center justify-between flex-wrap gap-2">
+        <span class="font-bold flex items-center gap-1 text-amber-300">
+          <i class="fa-solid fa-crown text-xs"></i> [직영 단독관 바로가기]
+        </span>
+        <div class="flex items-center gap-2 font-medium">
+          <a href="#" onclick="alert('준비 중인 [일상공구 직영 페이지]로 연결됩니다.')" class="bg-white/20 hover:bg-white/30 px-2.5 py-1 rounded transition">🛍️ 일상공구</a>
+          <a href="#" onclick="alert('준비 중인 [렌탈공구 직영 페이지]로 연결됩니다.')" class="bg-white/20 hover:bg-white/30 px-2.5 py-1 rounded transition">⚡ 렌탈공구</a>
+          <a href="#" onclick="alert('준비 중인 [미개봉위탁 직영 페이지]로 연결됩니다.')" class="bg-white/20 hover:bg-white/30 px-2.5 py-1 rounded transition">📦 미개봉위탁</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 카테고리 네비게이션 (마우스오버 효과 지원) -->
+    <nav class="bg-white border-t border-gray-100 overflow-x-auto">
+      <div class="max-w-6xl mx-auto px-4 py-2 flex items-center space-x-4 text-xs font-bold whitespace-nowrap" id="navCategories">
+        <button onclick="filterCategory('전체')" class="cat-nav-btn text-blue-600 border-b-2 border-blue-600 pb-1" data-cat="전체">전체</button>
+        <button onclick="filterCategory('인기·핫템')" class="cat-nav-btn hover:text-blue-600 pb-1" data-cat="인기·핫템">인기·핫템</button>
+        <button onclick="filterCategory('생활·일반')" class="cat-nav-btn hover:text-blue-600 pb-1" data-cat="생활·일반">생활·일반</button>
+        <button onclick="filterCategory('먹거리·건강')" class="cat-nav-btn hover:text-blue-600 pb-1" data-cat="먹거리·건강">먹거리·건강</button>
+        <button onclick="filterCategory('홈서비스')" class="cat-nav-btn hover:text-blue-600 pb-1" data-cat="홈서비스">홈서비스</button>
+        <button onclick="filterCategory('여행·여가')" class="cat-nav-btn hover:text-blue-600 pb-1" data-cat="여행·여가">여행·여가</button>
+        <button onclick="filterCategory('기타')" class="cat-nav-btn hover:text-blue-600 pb-1" data-cat="기타">기타</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 3. 메인 상품 영역 (스케치처럼 카테고리별 섹션 구성, PC 4단/모바일 2단) -->
+  <main class="max-w-6xl mx-auto px-3 py-6 space-y-10" id="mainContainer">
+    <!-- 자바스크립트로 섹션별 자동 생성 -->
+    <div class="text-center py-20 text-gray-400">
+      <i class="fa-solid fa-spinner fa-spin text-3xl mb-3 text-blue-500"></i>
+      <p class="text-sm font-semibold">파트너스 상품 정보를 동기화하고 있습니다...</p>
+    </div>
+  </main>
+
+  <!-- 4. 하단 코너: 소식란 / 지식정보방 / 이벤트 안내방 (스케치 하단 레이아웃) -->
+  <section class="max-w-6xl mx-auto px-4 py-8 border-t border-gray-300">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <!-- All올인원 소식관 -->
+      <div class="bg-white rounded-xl shadow-sm p-4 border border-gray-200 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between border-b pb-2 mb-3">
+            <h3 class="font-bold text-gray-800 text-sm flex items-center gap-1.5">
+              <i class="fa-solid fa-bullhorn text-blue-500"></i> All올인원 소식관
+            </h3>
+            <span class="text-[10px] bg-blue-100 text-blue-700 font-bold px-2 py-0.5 rounded-full">공지</span>
+          </div>
+          <ul class="text-xs space-y-2 text-gray-600">
+            <li class="truncate hover:text-blue-600 cursor-pointer">📢 파트너스 실시간 핫딜 상품 업데이트 완료</li>
+            <li class="truncate hover:text-blue-600 cursor-pointer">⚡ 시즌 가전 및 생활용품 한정 프로모션 개시</li>
+            <li class="truncate hover:text-blue-600 cursor-pointer">💡 카드뉴스 요약글 기능이 새롭게 적용되었습니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 지식정보방 (살림·렌탈·구매 꿀팁) -->
+      <div class="bg-white rounded-xl shadow-sm p-4 border border-gray-200 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between border-b pb-2 mb-3">
+            <h3 class="font-bold text-gray-800 text-sm flex items-center gap-1.5">
+              <i class="fa-solid fa-lightbulb text-amber-500"></i> 지식정보방 (꿀팁)
+            </h3>
+            <span class="text-[10px] bg-amber-100 text-amber-700 font-bold px-2 py-0.5 rounded-full">살림 꿀팁</span>
+          </div>
+          <ul class="text-xs space-y-2 text-gray-600">
+            <li class="truncate hover:text-blue-600 cursor-pointer">🛒 제휴 할인 쿠폰 최대로 중복 적용하는 노하우</li>
+            <li class="truncate hover:text-blue-600 cursor-pointer">🍳 올스텐 조리기구 첫 세척 및 연마제 제거법</li>
+            <li class="truncate hover:text-blue-600 cursor-pointer">📦 미개봉 반품 상품 똑똑하게 고르는 가이드</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 이벤트 안내방 (금 1돈 추첨 등) -->
+      <div class="bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl shadow-sm p-4 text-white flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between pb-2 mb-2 border-b border-orange-400">
+            <h3 class="font-bold text-sm flex items-center gap-1.5">
+              <i class="fa-solid fa-gift"></i> 이벤트 안내방
+            </h3>
+            <span class="text-[10px] bg-white text-orange-600 font-bold px-2 py-0.5 rounded-full">진행중</span>
+          </div>
+          <p class="font-black text-base mb-1">🎁 순금 1돈 추첨 이벤트!</p>
+          <p class="text-xs text-orange-100 mb-3 leading-relaxed">
+            일정 금액 모이면 추첨 진행! 구매내역 확인 후 정산기간 완료 후 대상자 개별 통보 드립니다.
+          </p>
+        </div>
+        <button onclick="alert('구매 후 주문번호를 인증해 주시면 정산 완료 후 추첨 명단에 자동 등록됩니다.')" 
+          class="w-full bg-white text-orange-600 text-xs font-bold py-2 rounded-lg hover:bg-orange-50 transition shadow">
+          이벤트 참여 조건 및 안내 보기
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. 푸터, SNS 바로가기, 제휴마케팅 고지사항 박스 -->
+  <footer class="bg-gray-800 text-gray-300 py-10 text-xs">
+    <div class="max-w-6xl mx-auto px-4">
+      
+      <!-- SNS 바로가기 아이콘 (유튜브, 틱톡, 스레드, 인스타, 밴드, 페이스북) -->
+      <div class="flex justify-center items-center space-x-3 mb-6">
+        <a href="#" class="w-8 h-8 rounded-full bg-red-600 flex items-center justify-center text-white text-sm hover:scale-110 transition" title="유튜브"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#" class="w-8 h-8 rounded-full bg-black flex items-center justify-center text-white text-sm hover:scale-110 transition border border-gray-600" title="틱톡"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="#" class="w-8 h-8 rounded-full bg-slate-900 flex items-center justify-center text-white text-sm hover:scale-110 transition border border-gray-700" title="스레드"><i class="fa-brands fa-threads"></i></a>
+        <a href="#" class="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center text-white text-sm hover:scale-110 transition" title="인스타그램"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="w-8 h-8 rounded-full bg-emerald-600 flex items-center justify-center text-white text-sm hover:scale-110 transition" title="네이버밴드"><i class="fa-solid fa-b"></i></a>
+        <a href="#" class="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white text-sm hover:scale-110 transition" title="페이스북"><i class="fa-brands fa-facebook-f"></i></a>
+      </div>
+
+      <!-- 제휴마케팅 법적 고지사항 박스 (10번 요구사항) -->
+      <div class="bg-gray-900 border border-gray-700 rounded-xl p-4 mb-6 text-[11px] leading-relaxed text-gray-400">
+        <p class="font-bold text-gray-200 mb-1 flex items-center gap-1.5">
+          <i class="fa-solid fa-shield-halved text-blue-400"></i> 제휴마케팅 및 행정적 보호관련 고지사항
+        </p>
+        본 사이트는 쿠팡 파트너스 및 각종 제휴마케팅 활동의 일환으로 일정액의 수수료를 제공받을 수 있습니다. 
+        안내된 각 파트너스 상품의 가격, 재고 및 상세 정보는 판매처의 사정에 따라 변동될 수 있으며, 당사는 통신판매의 직접 당사자가 아니므로 입점 상품의 주문, 배송, 환불에 관한 의무와 책임은 각 판매처에 있습니다.
+      </div>
+
+      <div class="text-center text-gray-500">
+        <p>© All-In-One Shop Partners. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 카드뉴스 상세 팝업 모달 (카드 클릭 시 확대) -->
+  <div id="cardModal" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+      <div class="relative bg-black flex-1 flex items-center justify-center overflow-hidden min-h-[260px]" id="modalMediaContainer">
+        <!-- 미디어 인베드 -->
+      </div>
+      <div class="p-4 flex flex-col justify-between overflow-y-auto">
+        <div class="mb-3">
+          <div class="flex items-center justify-between text-xs text-gray-400 mb-1">
+            <span id="modalCategory" class="text-blue-600 font-bold"></span>
+            <span id="modalDate"></span>
+          </div>
+          <h4 id="modalTitle" class="font-bold text-gray-900 text-sm md:text-base mb-2"></h4>
+          <p id="modalDesc" class="text-xs text-gray-600 whitespace-pre-line leading-relaxed bg-gray-50 p-3 rounded-lg border"></p>
+        </div>
+        <div class="grid grid-cols-4 gap-2 pt-2 border-t">
+          <a id="modalTargetBtn" href="#" target="_blank" class="col-span-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs py-2.5 rounded-lg text-center transition">
+            제휴 상품 바로가기 <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+          </a>
+          <button onclick="closeCardModal()" class="col-span-1 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold text-xs py-2.5 rounded-lg transition">
+            닫기
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 자바스크립트 로직 -->
+  <script>
+    // ★ [필수] 구글 시트 -> [파일] -> [공유] -> [웹에 게시] -> .csv 링크를 여기에 붙여넣으세요.
+    const SHEET_CSV_URL = "여기에_구글시트_게시된_CSV_URL을_붙여넣으세요";
+
+    const CATEGORIES = ['인기·핫템', '생활·일반', '먹거리·건강', '홈서비스', '여행·여가', '기타'];
+    let allItems = [];
+    let activeCategory = '전체';
+    let sortOrders = {}; // 각 카테고리별 정렬 상태 ('popular' 또는 'latest')
+
+    // 카테고리별 기본 정렬값 세팅
+    CATEGORIES.forEach(c => sortOrders[c] = 'latest');
+
+    async function init() {
+      try {
+        if (!SHEET_CSV_URL || SHEET_CSV_URL.includes("여기에")) {
+          allItems = getDemoData();
+        } else {
+          const res = await fetch(SHEET_CSV_URL);
+          const text = await res.text();
+          allItems = parseCSV(text);
+        }
+        renderMain();
+      } catch (e) {
+        allItems = getDemoData();
+        renderMain();
+      }
+    }
+
+    // CSV 파서
+    function parseCSV(text) {
+      const lines = text.split('\n').filter(l => l.trim() !== '');
+      const list = [];
+      for (let i = 1; i < lines.length; i++) {
+        const row = lines[i].split(',').map(s => s.trim().replace(/^"|"$/g, ''));
+        // A:코드, B:등록일, C:카테고리, D:상품명, E:요약글, F:미디어구분, G:미디어URL, H:바로가기URL, I:인기점수, J:노출여부
+        if (row.length >= 8 && row[9] !== 'N') {
+          list.push({
+            code: row[0] || 'PART-0',
+            date: row[1] || '',
+            category: row[2] || '기타',
+            title: row[3] || '',
+            desc: row[4] || '',
+            mediaType: row[5] || 'IMAGE',
+            mediaUrl: row[6] || '',
+            targetUrl: row[7] || '#',
+            popularity: parseInt(row[8] || 100)
+          });
+        }
+      }
+      return list;
+    }
+
+    // 메인 화면 렌더링 (스케치 원안대로 섹션별 출력)
+    function renderMain() {
+      const container = document.getElementById('mainContainer');
+      container.innerHTML = '';
+      const query = document.getElementById('searchInput').value.toLowerCase();
+
+      const targetCats = (activeCategory === '전체') ? CATEGORIES : [activeCategory];
+
+      let hasAnyProduct = false;
+
+      targetCats.forEach(catName => {
+        let catItems = allItems.filter(item => {
+          const matchesCat = item.category === catName;
+          const matchesQuery = item.title.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
+          return matchesCat && matchesQuery;
+        });
+
+        if (catItems.length === 0 && activeCategory !== '전체') {
+          return;
+        }
+
+        // 정렬
+        if (sortOrders[catName] === 'popular') {
+          catItems.sort((a, b) => b.popularity - a.popularity);
+        } else {
+          catItems.sort((a, b) => b.code.localeCompare(a.code));
+        }
+
+        hasAnyProduct = true;
+
+        // 섹션 헤더 (스케치: ○ 인기.핫템 [전체보기] [인기순])
+        const section = document.createElement('section');
+        section.className = "space-y-3";
+        section.innerHTML = `
+          <div class="flex items-center justify-between border-b-2 border-gray-200 pb-2">
+            <h2 class="text-base md:text-lg font-black text-gray-800 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span>
+              ${catName}
+            </h2>
+            <div class="flex items-center space-x-2 text-xs">
+              <button onclick="setCategorySort('${catName}', 'latest')" class="${sortOrders[catName] === 'latest' ? 'text-blue-600 font-bold' : 'text-gray-400 hover:text-gray-600'}">최신순</button>
+              <span class="text-gray-300">|</span>
+              <button onclick="setCategorySort('${catName}', 'popular')" class="${sortOrders[catName] === 'popular' ? 'text-blue-600 font-bold' : 'text-gray-400 hover:text-gray-600'}">인기순</button>
+            </div>
+          </div>
+          <!-- PC 4단, 모바일 2단 그리드 (스케치 명시사항) -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4" id="grid-${catName}">
+          </div>
+        `;
+
+        container.appendChild(section);
+        const grid = section.querySelector(`#grid-${catName}`);
+
+        if (catItems.length === 0) {
+          grid.innerHTML = '<div class="col-span-full py-8 text-center text-xs text-gray-400">등록된 상품이 없습니다.</div>';
+          return;
+        }
+
+        catItems.forEach(item => {
+          let mediaPreview = '';
+          if (item.mediaType === 'VIDEO') {
+            const ytId = extractYouTubeId(item.mediaUrl);
+            mediaPreview = `
+              <div class="relative w-full h-full bg-black">
+                <iframe src="https://www.youtube.com/embed/${ytId}?autoplay=0&mute=1" class="w-full h-full object-cover pointer-events-none" frameborder="0"></iframe>
+                <div class="absolute inset-0 bg-transparent cursor-pointer" onclick="openCardModal('${item.code}')"></div>
+                <span class="absolute bottom-2 right-2 bg-red-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">영상</span>
+              </div>`;
+          } else {
+            const firstImg = item.mediaUrl.split(',')[0] || 'https://via.placeholder.com/300x400?text=No+Image';
+            mediaPreview = `
+              <div class="w-full h-full overflow-hidden cursor-pointer" onclick="openCardModal('${item.code}')">
+                <img src="${firstImg}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" alt="${item.title}">
+              </div>`;
+          }
+
+          const card = document.createElement('div');
+          card.className = "group bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col justify-between hover:shadow-md transition";
+          card.innerHTML = `
+            <div>
+              <!-- 상단 카드 미디어 -->
+              <div class="aspect-card w-full relative bg-gray-100">
+                ${mediaPreview}
+                <span class="absolute top-2 left-2 text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-600 text-white shadow">
+                  ${item.category}
+                </span>
+                <span class="absolute top-2 right-2 text-[10px] bg-black/60 text-white px-1.5 py-0.5 rounded font-mono">
+                  ${item.date}
+                </span>
+              </div>
+
+              <!-- 카드 본문 (스케치: 상품명, 자체상품코드, 요약글) -->
+              <div class="p-3">
+                <div class="text-[10px] text-gray-400 font-mono mb-0.5">${item.code}</div>
+                <h3 class="font-bold text-gray-800 text-xs md:text-sm line-clamp-1 mb-1 cursor-pointer hover:text-blue-600 transition" onclick="openCardModal('${item.code}')">
+                  ${item.title}
+                </h3>
+                <p class="text-xs text-gray-500 line-clamp-2 leading-relaxed">
+                  ${item.desc}
+                </p>
+              </div>
+            </div>
+
+            <!-- 하단 버튼: [바로가기] [공유] (스케치 완벽 일치) -->
+            <div class="p-2.5 pt-0 grid grid-cols-4 gap-1.5 mt-auto">
+              <a href="${item.targetUrl}" target="_blank" class="col-span-3 text-center py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition">
+                바로가기
+              </a>
+              <button onclick="shareItem('${item.title}', '${item.targetUrl}')" class="col-span-1 border border-gray-300 text-gray-600 hover:bg-gray-100 text-xs rounded-lg flex items-center justify-center transition" title="공유">
+                <i class="fa-solid fa-share-nodes"></i>
+              </button>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      });
+
+      if (!hasAnyProduct) {
+        container.innerHTML = '<div class="py-20 text-center text-sm text-gray-400">조건에 맞는 파트너스 상품이 없습니다.</div>';
+      }
+    }
+
+    // 유튜브 ID 파싱
+    function extractYouTubeId(url) {
+      if (!url) return '';
+      const m = url.match(/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=|shorts\/)([^#\&\?]*).*/);
+      return (m && m[2].length === 11) ? m[2] : '';
+    }
+
+    // 카테고리 필터
+    function filterCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-nav-btn').forEach(btn => {
+        if (btn.getAttribute('data-cat') === cat) {
+          btn.className = "cat-nav-btn text-blue-600 border-b-2 border-blue-600 pb-1 font-bold";
+        } else {
+          btn.className = "cat-nav-btn hover:text-blue-600 pb-1 text-gray-600";
+        }
+      });
+      renderMain();
+    }
+
+    // 카테고리별 정렬 스위칭
+    function setCategorySort(cat, order) {
+      sortOrders[cat] = order;
+      renderMain();
+    }
+
+    // 검색창 실시간 반응
+    document.getElementById('searchInput').addEventListener('input', () => {
+      renderMain();
+    });
+
+    // 카드 모달 (카드뉴스 상세 뷰어)
+    function openCardModal(code) {
+      const item = allItems.find(i => i.code === code);
+      if (!item) return;
+
+      const mediaBox = document.getElementById('modalMediaContainer');
+      if (item.mediaType === 'VIDEO') {
+        const ytId = extractYouTubeId(item.mediaUrl);
+        mediaBox.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1" class="w-full h-64 md:h-80" frameborder="0" allowfullscreen></iframe>`;
+      } else {
+        const imgs = item.mediaUrl.split(',');
+        mediaBox.innerHTML = `<img src="${imgs[0]}" class="max-h-80 w-auto object-contain mx-auto" alt="${item.title}">`;
+      }
+
+      document.getElementById('modalCategory').innerText = `[${item.category}] ${item.code}`;
+      document.getElementById('modalDate').innerText = item.date;
+      document.getElementById('modalTitle').innerText = item.title;
+      document.getElementById('modalDesc').innerText = item.desc;
+      document.getElementById('modalTargetBtn').href = item.targetUrl;
+
+      const modal = document.getElementById('cardModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCardModal() {
+      const modal = document.getElementById('cardModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('modalMediaContainer').innerHTML = '';
+    }
+
+    // 공유 기능
+    function shareItem(title, url) {
+      if (navigator.share) {
+        navigator.share({ title: title, url: url }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(url).then(() => alert('링크가 복사되었습니다. 카카오톡이나 SNS에 붙여넣어 공유하세요!'));
+      }
+    }
+
+    // 즐겨찾기
+    function bookmarkSite() {
+      alert("키보드의 [Ctrl + D] (맥은 Cmd + D)를 누르면 북마크에 등록됩니다.");
+    }
+
+    // 테스트용 샘플 데이터 (CSV 주소 미입력 시 확인용)
+    function getDemoData() {
+      return [
+        { code: "PART-01", date: "2026-03-30", category: "인기·핫템", title: "화제의 대용량 풀스테인리스 에어프라이어", desc: "유튜브 쇼츠 조회수 300만 화제 템! 코팅 벗겨짐 없는 안전한 조리", mediaType: "VIDEO", mediaUrl: "https://www.youtube.com/shorts/dQw4w9WgXcQ", targetUrl: "https://coupang.com", popularity: 500 },
+        { code: "PART-02", date: "2026-03-29", category: "인기·핫템", title: "원터치 자동 진공 밀폐용기 세트", desc: "신선도 5배 유지! 주부 살림 필수템 타임세일", mediaType: "IMAGE", mediaUrl: "https://images.unsplash.com/photo-1584992236310-6edddc08acff?w=500", targetUrl: "https://coupang.com", popularity: 450 },
+        { code: "PART-03", date: "2026-03-28", category: "생활·일반", title: "호텔식 무연 세탁 건조기 볼 6P", desc: "정전기 방지 및 건조시간 30% 단축 인증 아이템", mediaType: "IMAGE", mediaUrl: "https://images.unsplash.com/photo-1582735689369-4fe89db7114c?w=500", targetUrl: "https://coupang.com", popularity: 320 },
+        { code: "PART-04", date: "2026-03-27", category: "먹거리·건강", title: "산지직송 무농약 프리미엄 블루베리 1kg", desc: "새벽 수확 당일 출하, 알이 크고 단단한 로열과", mediaType: "IMAGE", mediaUrl: "https://images.unsplash.com/photo-1498557850523-fd3d118b962e?w=500", targetUrl: "https://coupang.com", popularity: 380 },
+        { code: "PART-05", date: "2026-03-26", category: "홈서비스", title: "전국 최저가 에어컨 분해 살균청소 예약권", desc: "전문 엔지니어 방문 세척, 곰팡이 냄새 완전 박멸", mediaType: "IMAGE", mediaUrl: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=500", targetUrl: "https://coupang.com", popularity: 290 },
+        { code: "PART-06", date: "2026-03-25", category: "여행·여가", title: "제주도 렌터카 완전자차 48시간 파격할인", desc: "준중형 신차급 배정, 성수기 전 마지막 특가 예약", mediaType: "IMAGE", mediaUrl: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=500", targetUrl: "https://coupang.com", popularity: 410 }
+      ];
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>

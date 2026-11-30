@@ -2,485 +2,1403 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>올인원 파트너스 쇼핑 | 핫딜 & 렌탈 큐레이션</title>
-
-  <!-- 웹앱 매니페스트 (원클릭 앱 설치 지원) -->
-  <link rel="manifest" href="data:application/manifest+json;utf-8,%7B%22name%22%3A%22%EC%98%AC%EC%9D%B8%EC%9B%90%20%EC%87%BC%ED%95%91%ED%97%88%EB%B8%8C%22%2C%22short_name%22%3A%22%ED%8C%8C%ED%8A%B8%EB%84%88%EC%8A%A4%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23ffffff%22%2C%22theme_color%22%3A%22%232563eb%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22https%3A%2F%2Fcdn-icons-png.flaticon.com%2F512%2F3081%2F3081559.png%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fpng%22%7D%5D%7D">
-  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3081/3081559.png">
-  <link rel="shortcut icon" href="https://cdn-icons-png.flaticon.com/512/3081/3081559.png" type="image/png">
-  <meta name="theme-color" content="#2563eb">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>올인원 파트너쇼핑</title>
   <style>
     :root {
-      --bg: #f8fafc;
-      --card-bg: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #141517;
+      --muted: #6b7280;
+      --accent: #111827;
       --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --border: #e2e8f0;
-      --hot: #ef4444;
-      --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
-      --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+      --primary-hover: #1d4ed8;
+      --hover-bg: #dbeafe;
+      --hover-text: #1e3a8a;
+      --green: #059669;
+      --border: #e5e7eb;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
       background: var(--bg);
       color: var(--text);
+      line-height: 1.45;
+    }
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 16px 32px;
+    }
+
+    /* 상단 헤더 & 2. 검색란 + 즐겨찾기 */
+    .top-header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      position: sticky;
+      top: 8px;
+      z-index: 30;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .site-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    .header-right-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 320px;
+      justify-content: flex-end;
+    }
+    .search-input {
+      flex: 1;
+      max-width: 260px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      background: #f9fafb;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .search-input:hover,
+    .search-input:focus {
+      background: var(--hover-bg);
+      border-color: var(--primary);
+      outline: none;
+    }
+    .fav-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .fav-btn:hover {
+      background: var(--hover-bg);
+      color: var(--hover-text);
+    }
+    .point-pill {
+      background: #fff7ed;
+      color: #ea580c;
+      border: 1px solid #fed7aa;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* 1. 분류 탭 + 마우스오버 색상 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .tab-btn:hover {
+      background: var(--hover-bg);
+      color: var(--hover-text);
+      border-color: #93c5fd;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* 7. 분류별 섹션 (all-hub.html 스타일 헤더 + 마우스오버) */
+    .category-section {
+      margin-bottom: 26px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      transition: background 0.2s ease;
+    }
+    .category-section:hover {
+      background: #eef4ff;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .title-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: inline-block;
+    }
+    .section-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+    .ctrl-link {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 3px 6px;
+      border-radius: 6px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .ctrl-link:hover {
+      background: var(--hover-bg);
+      color: var(--primary);
+    }
+    .ctrl-link.active {
+      color: var(--primary);
+      font-weight: 800;
+    }
+    .ctrl-sep {
+      color: #d1d5db;
+    }
+
+    /* 모바일 2단 / PC 4단 그리드 */
+    .item-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 860px) {
+      .item-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+    }
+
+    /* 5. 카드: 이미지 -> 날짜 -> 상품명 -> 자체상품코드 -> 1~2줄 요약글 -> 바로가기/공유 */
+    .item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .item-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+    }
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 9px;
+      overflow: hidden;
+      background: #f3f4f6;
+      cursor: pointer;
+    }
+    .thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .thumb-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .video-tag {
+      position: absolute;
+      left: 6px;
+      bottom: 6px;
+      background: rgba(220, 38, 38, 0.92);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 6px;
+      border-radius: 5px;
+    }
+    .item-date {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .item-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .item-code {
+      font-size: 10.5px;
+      color: #4b5563;
+      font-weight: 600;
+    }
+    .item-summary {
+      font-size: 11.5px;
+      color: #374151;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 32px;
+    }
+    .card-btns {
+      margin-top: auto;
+      display: flex;
+      gap: 6px;
+      padding-top: 2px;
+    }
+    .go-btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      border: 0;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .go-btn:hover { background: var(--primary-hover); }
+    .go-btn.cpa-btn { background: var(--green); }
+    .share-btn {
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 8px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .share-btn:hover {
+      background: var(--hover-bg);
+      color: var(--hover-text);
+    }
+    .empty-msg {
+      padding: 28px 12px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* all-hub.html 스타일 하단 3단 카드 (소식관 / 지식정보방 / 이벤트 안내방) */
+    .hub-bottom-divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 12px 0 28px;
+    }
+    .hub-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    @media (min-width: 860px) {
+      .hub-cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+    }
+    .hub-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hub-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+    .hub-card-title {
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .badge-notice {
+      background: #eff6ff;
+      color: #2563eb;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .badge-tip {
+      background: #fef3c7;
+      color: #d97706;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .hub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .hub-row {
+      font-size: 12.5px;
+      color: #374151;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 7px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .hub-row:hover {
+      background: var(--hover-bg);
+      color: var(--primary);
+    }
+
+    /* 오렌지 이벤트 안내방 카드 */
+    .event-card {
+      background: linear-gradient(135deg, #ff9900 0%, #f97316 100%);
+      border: 0;
+      color: #ffffff;
+    }
+    .badge-live {
+      background: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .event-main-title {
+      font-size: 16px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .event-desc {
+      font-size: 12px;
       line-height: 1.5;
-      padding-bottom: 70px;
+      color: rgba(255, 255, 255, 0.94);
+      margin-bottom: 14px;
     }
-    .wrap { max-width: 1100px; margin: 0 auto; padding: 12px 14px; }
-
-    /* 리뉴얼 상단 헤더 */
-    .top-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 4px 18px; }
-    .brand-link { text-decoration: none; display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .brand-icon {
-      width: 38px; height: 38px; background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      border-radius: 10px; display: flex; align-items: center; justify-content: center;
-      font-size: 20px; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+    .event-cta-btn {
+      width: 100%;
+      border: 0;
+      background: #ffffff;
+      color: #ea580c;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
     }
-    .brand-text h1 {
-      font-size: 19px; font-weight: 900; letter-spacing: -0.6px;
-      background: linear-gradient(90deg, #0f172a 0%, #2563eb 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.2;
-    }
-    .brand-text p { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-top: 2px; }
-
-    /* 원클릭 바로가기 버튼 */
-    .btn-favorite {
-      background: #ffffff; border: 1px solid var(--border); border-radius: 24px;
-      padding: 7px 14px; font-size: 12.5px; font-weight: 700; color: #1e293b;
-      cursor: pointer; display: flex; align-items: center; gap: 5px;
-      box-shadow: var(--shadow-sm); transition: all 0.2s ease;
-    }
-    .btn-favorite:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
-
-    /* 카테고리 네비게이션 */
-    .cat-nav {
-      position: sticky; top: 0; z-index: 40; background: rgba(248, 250, 252, 0.95);
-      backdrop-filter: blur(8px); padding: 6px 0 12px; margin-bottom: 12px;
-      display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
-    }
-    .cat-nav::-webkit-scrollbar { display: none; }
-    .cat-chip {
-      white-space: nowrap; padding: 7px 15px; border-radius: 24px; border: 1px solid var(--border);
-      background: #ffffff; font-size: 13px; font-weight: 700; color: #475569; cursor: pointer; transition: all 0.15s ease;
-    }
-    .cat-chip.active { background: #0f172a; color: #ffffff; border-color: #0f172a; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2); }
-
-    /* 반응형 카드 그리드 (PC 4단 / 모바일 2단) */
-    .section-wrap { margin-bottom: 34px; scroll-margin-top: 60px; }
-    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 0 2px; }
-    .section-title { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
-    .btn-more { font-size: 12px; font-weight: 700; color: var(--muted); background: none; border: 0; cursor: pointer; padding: 4px 6px; }
-
-    .card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    @media (min-width: 768px) {
-      .card-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .event-cta-btn:hover {
+      background: #fff7ed;
+      transform: translateY(-1px);
     }
 
-    .card {
-      background: var(--card-bg); border-radius: 14px; border: 1px solid var(--border);
-      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
-      box-shadow: var(--shadow-sm); transition: transform 0.15s ease, box-shadow 0.15s ease;
+    /* all-hub.html 스타일 다크 네이비 하단 푸터 */
+    .dark-footer {
+      background: #161b26;
+      color: #9ca3af;
+      padding: 28px 16px 36px;
+      margin-top: 24px;
     }
-    .card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
-    
-    .media-box { width: 100%; aspect-ratio: 1 / 1; background: #f1f5f9; position: relative; overflow: hidden; cursor: pointer; }
-    .media-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .media-box iframe { width: 100%; height: 100%; border: 0; }
-    .card-zoom-hint {
-      position: absolute; bottom: 6px; right: 6px; background: rgba(15, 23, 42, 0.7);
-      color: #fff; font-size: 10px; font-weight: 700; padding: 3px 6px; border-radius: 6px;
-      backdrop-filter: blur(4px);
+    .dark-footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .sns-circle-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .sns-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+    .sns-circle:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+    .sns-yt { background: #ff0000; }
+    .sns-tt { background: #000000; border: 1px solid #374151; }
+    .sns-th { background: #262d3d; }
+    .sns-ig { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); }
+    .sns-bd { background: #03c75a; }
+    .sns-fb { background: #1877f2; }
+    .sns-bl { background: #2db400; }
+
+    .legal-box {
+      border: 1px solid #2a3242;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: #9ca3af;
+    }
+    .legal-title {
+      color: #e5e7eb;
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .card-body { padding: 11px; display: flex; flex-direction: column; flex-grow: 1; }
-    .card-date { font-size: 11px; color: #94a3b8; font-weight: 600; margin-bottom: 4px; }
-    .card-title {
-      font-size: 13.5px; font-weight: 700; line-height: 1.35; margin-bottom: 8px;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-      min-height: 36px; color: #1e293b;
+    /* 모달 공통 */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
     }
-    .card-id { font-size: 11px; color: #cbd5e1; font-weight: 600; margin-bottom: 10px; margin-top: auto; }
-    
-    .btn-action {
-      display: block; width: 100%; padding: 9px 0; background: var(--primary);
-      color: #ffffff; text-align: center; font-size: 13px; font-weight: 700;
-      border-radius: 9px; text-decoration: none; border: 0; cursor: pointer;
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
     }
-    .btn-action:hover { background: var(--primary-dark); }
-
-    /* 카드뉴스 슬라이더 모달 */
-    .modal-overlay {
-      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75);
-      z-index: 100; align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(4px);
+    .modal-media-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: #f3f4f6;
     }
-    .modal-overlay.open { display: flex; }
-    .modal-content {
-      background: #ffffff; width: 100%; max-width: 440px; border-radius: 18px;
-      overflow: hidden; max-height: 90vh; display: flex; flex-direction: column;
-      box-shadow: 0 20px 30px rgba(0,0,0,0.3); position: relative;
+    .modal-yt-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
     }
-    .slider-container { position: relative; width: 100%; overflow: hidden; background: #0f172a; }
-    .slider-track { display: flex; transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1); width: 100%; }
-    .slide-item { min-width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: #fff; }
-    .slide-img { width: 100%; height: 320px; object-fit: contain; background: #f8fafc; }
-    
-    .slider-btn {
-      position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px;
-      background: rgba(255,255,255,0.85); border-radius: 50%; border: 0; display: flex;
-      align-items: center; justify-content: center; font-size: 16px; font-weight: 800; cursor: pointer; z-index: 10;
+    .modal-yt-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
-    .slider-prev { left: 10px; }
-    .slider-next { right: 10px; }
-    .slider-dots { display: flex; justify-content: center; gap: 6px; padding: 10px 0 6px; background: #fff; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: #cbd5e1; transition: all 0.2s; }
-    .dot.active { width: 18px; border-radius: 4px; background: var(--primary); }
-
-    .modal-body { padding: 14px 18px; overflow-y: auto; }
-    .modal-title { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
-    .modal-desc { font-size: 13.5px; color: #475569; line-height: 1.6; white-space: pre-wrap; }
-    .modal-footer { padding: 12px 16px; background: #f8fafc; border-top: 1px solid var(--border); display: flex; gap: 8px; }
-    .btn-close { flex: 1; padding: 11px; border: 1px solid var(--border); background: #fff; border-radius: 9px; font-weight: 700; cursor: pointer; }
-    .btn-submit { flex: 2; padding: 11px; background: var(--primary); color: #fff; border-radius: 9px; font-weight: 700; text-align: center; text-decoration: none; border: 0; cursor: pointer; }
-
-    /* CPA Iframe */
-    .iframe-container { width: 100%; height: 75vh; }
-    .iframe-container iframe { width: 100%; height: 100%; border: 0; }
-
-    footer { text-align: center; padding: 30px 10px 10px; font-size: 11.5px; color: #94a3b8; line-height: 1.6; }
+    .modal-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .modal-meta { font-size: 11.5px; color: var(--muted); }
+    .modal-title { font-size: 16px; font-weight: 800; }
+    .modal-desc { font-size: 13px; color: #374151; white-space: pre-line; line-height: 1.55; }
+    .modal-actions { display: flex; gap: 8px; margin-top: 4px; }
+    .modal-close {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 9px 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .form-input, .form-textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .form-textarea { min-height: 64px; resize: vertical; }
+    .submit-btn {
+      width: 100%;
+      border: 0;
+      background: #ea580c;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .submit-btn:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <!-- 상단 헤더: 1.분류탭 + 2.우측 검색란 & 즐겨찾기 -->
     <header class="top-header">
-      <a class="brand-link" href="./" onclick="resetToHome(event)">
-        <div class="brand-icon">🛍️</div>
-        <div class="brand-text">
-          <h1>올인원 파트너스 쇼핑</h1>
-          <p>매일 업데이트되는 최저가 & 제휴 혜택</p>
+      <div class="header-top-row">
+        <div class="site-title">올인원 파트너스 쇼핑</div>
+        <div class="header-right-tools">
+          <input
+            class="search-input"
+            id="searchInput"
+            type="search"
+            placeholder="상품명·코드 검색..."
+            oninput="handleSearch(this.value)"
+          />
+          <button class="fav-btn" type="button" onclick="bookmarkGuide()">★ 즐겨찾기</button>
+          <span class="point-pill" id="pointBadge">20P</span>
         </div>
-      </a>
-      <button class="btn-favorite" type="button" id="bookmarkBtn" onclick="triggerNativeInstall()">
-        ⭐ 바로가기 저장
-      </button>
+      </div>
+      <nav class="tab-bar" id="tabBar"></nav>
     </header>
 
-    <nav class="cat-nav" id="catNav">
-      <button class="cat-chip active" onclick="filterCategory('전체', this)">전체</button>
-      <button class="cat-chip" onclick="filterCategory('인기.핫템', this)">인기.핫템</button>
-      <button class="cat-chip" onclick="filterCategory('생활.일반', this)">생활.일반</button>
-      <button class="cat-chip" onclick="filterCategory('먹거리.건강', this)">먹거리.건강</button>
-      <button class="cat-chip" onclick="filterCategory('홈서비스', this)">홈서비스</button>
-      <button class="cat-chip" onclick="filterCategory('여행.여가', this)">여행.여가</button>
-      <button class="cat-chip" onclick="filterCategory('기타', this)">기타</button>
-    </nav>
+    <!-- 7. 메인 진열 코너 (인기.핫템 / 생활.일반 / 먹거리.건강 / 홈서비스 / 여행.여가 / 기타) -->
+    <main id="sectionsContainer"></main>
 
-    <main id="mainContainer"></main>
+    <hr class="hub-bottom-divider" />
 
-    <footer>
-      공정거래위원회의 심사지침에 따라 추천·보증 등 제휴 마케팅 활동의 일환으로<br>
-      이에 따른 일정액의 수수료를 제공받을 수 있습니다.
-    </footer>
+    <!-- 8 & 9. all-hub.html 스타일 하단 3단 카드 (소식관 / 지식정보방 / 이벤트 안내방) -->
+    <section class="hub-cards-grid">
+      <!-- 왼쪽: All올인원 소식관 -->
+      <div class="hub-card">
+        <div>
+          <div class="hub-card-head">
+            <h3 class="hub-card-title">📢 All올인원 소식관</h3>
+            <span class="badge-notice">공지</span>
+          </div>
+          <div class="hub-list" id="newsList"></div>
+        </div>
+      </div>
+
+      <!-- 가운데: 지식정보방 (꿀팁) -->
+      <div class="hub-card">
+        <div>
+          <div class="hub-card-head">
+            <h3 class="hub-card-title">💡 지식정보방 (꿀팁)</h3>
+            <span class="badge-tip">살림 꿀팁</span>
+          </div>
+          <div class="hub-list" id="tipList"></div>
+        </div>
+      </div>
+
+      <!-- 오른쪽: 이벤트 안내방 -->
+      <div class="hub-card event-card">
+        <div>
+          <div class="hub-card-head">
+            <h3 class="hub-card-title" style="color:#fff;">🎁 이벤트 안내방</h3>
+            <span class="badge-live">진행중</span>
+          </div>
+          <div class="event-main-title">🎁 순금 1돈 추첨 이벤트!</div>
+          <p class="event-desc">
+            일정 금액 모이면 추첨 진행! 구매내역 확인 후 정산기간 완료 후 대상자 개별 통보 드립니다.
+          </p>
+        </div>
+        <button class="event-cta-btn" type="button" onclick="openEventModal()">
+          이벤트 참여 조건 및 안내 보기
+        </button>
+      </div>
+    </section>
   </div>
 
-  <!-- [모달 1] 다중 슬라이더 카드뉴스 모달 -->
-  <div class="modal-overlay" id="cardModal">
-    <div class="modal-content">
-      <div class="slider-container" id="sliderContainer">
-        <button class="slider-btn slider-prev" onclick="prevSlide()">&#10094;</button>
-        <button class="slider-btn slider-next" onclick="nextSlide()">&#10095;</button>
-        <div class="slider-track" id="sliderTrack"></div>
+  <!-- 10 & 11. all-hub.html 스타일 다크 푸터 (SNS 원형 아이콘 + 제휴마케팅 고지사항 박스) -->
+  <footer class="dark-footer">
+    <div class="dark-footer-inner">
+      <div class="sns-circle-row">
+        <a class="sns-circle sns-yt" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" title="유튜브">▶</a>
+        <a class="sns-circle sns-tt" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" title="틱톡">♪</a>
+        <a class="sns-circle sns-th" href="https://www.threads.net" target="_blank" rel="noopener noreferrer" title="스레드">@</a>
+        <a class="sns-circle sns-ig" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" title="인스타그램">◎</a>
+        <a class="sns-circle sns-bd" href="https://band.us" target="_blank" rel="noopener noreferrer" title="밴드">B</a>
+        <a class="sns-circle sns-bl" href="https://blog.naver.com" target="_blank" rel="noopener noreferrer" title="블로그">N</a>
+        <a class="sns-circle sns-fb" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" title="페이스북">f</a>
       </div>
-      <div class="slider-dots" id="sliderDots"></div>
 
+      <div class="legal-box">
+        <div class="legal-title">🛡️ 제휴마케팅 및 행정적 보호관련 고지사항</div>
+        본 사이트는 쿠팡 파트너스 및 각종 제휴마케팅 활동의 일환으로 일정액의 수수료를 제공받을 수 있습니다. 안내된 각 파트너스 상품의 가격, 재고 및 상세 정보는 판매처의 사정에 따라 변동될 수 있으며, 당사는 통신판매의 직접 당사자가 아니므로 입점 상품의 주문, 배송, 환불에 관한 의무와 책임은 각 판매처에 있습니다.
+      </div>
+    </div>
+  </footer>
+
+  <!-- 4. 카드뉴스 / 유튜브 영상 재생 모달 -->
+  <div class="modal-backdrop" id="mediaModal" onclick="backdropClose(event, 'mediaModal')">
+    <div class="modal-box">
+      <div id="mmMediaArea"></div>
       <div class="modal-body">
-        <h3 id="mTitle" class="modal-title"></h3>
-        <p id="mDesc" class="modal-desc"></p>
-      </div>
-
-      <div class="modal-footer">
-        <button class="btn-close" onclick="closeModal('cardModal')">닫기</button>
-        <a id="mLink" href="#" target="_blank" class="btn-submit">바로보러가기 ></a>
+        <div class="modal-meta" id="mmMeta"></div>
+        <div class="modal-title" id="mmTitle"></div>
+        <div class="modal-desc" id="mmDesc"></div>
+        <div class="modal-actions">
+          <button class="go-btn" id="mmGoBtn" type="button">바로가기</button>
+          <button class="share-btn" id="mmShareBtn" type="button">공유</button>
+          <button class="modal-close" type="button" onclick="closeModal('mediaModal')">닫기</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- [모달 2] CPA 신청폼 모달 -->
-  <div class="modal-overlay" id="cpaModal">
-    <div class="modal-content" style="max-width: 520px;">
-      <div class="iframe-container">
-        <iframe id="cpaIframe" src=""></iframe>
+  <!-- 3. 공유 모달 -->
+  <div class="modal-backdrop" id="shareModal" onclick="backdropClose(event, 'shareModal')">
+    <div class="modal-box">
+      <div class="modal-body">
+        <div class="modal-meta">추천 공유하기 (+10P 적립)</div>
+        <div class="modal-title" id="shTitle"></div>
+        <div class="modal-actions" style="flex-wrap:wrap;">
+          <button class="go-btn" type="button" onclick="copyShareLink()">링크 복사</button>
+          <button class="share-btn" type="button" onclick="shareEmail()">이메일</button>
+          <button class="share-btn" type="button" onclick="shareX()">X·소셜</button>
+        </div>
+        <div class="modal-meta" id="shStatus" style="text-align:center;"></div>
+        <button class="modal-close" type="button" onclick="closeModal('shareModal')">닫기</button>
       </div>
-      <div class="modal-footer">
-        <button class="btn-close" onclick="closeModal('cpaModal')">닫기</button>
-        <a id="cpaDirectBtn" href="#" target="_blank" class="btn-submit">새 창으로 열기</a>
+    </div>
+  </div>
+
+  <!-- 8. 소식관 / 지식정보방 글 읽기 모달 -->
+  <div class="modal-backdrop" id="postModal" onclick="backdropClose(event, 'postModal')">
+    <div class="modal-box">
+      <div class="modal-body">
+        <div class="modal-meta" id="pmMeta"></div>
+        <div class="modal-title" id="pmTitle"></div>
+        <div class="modal-desc" id="pmContent"></div>
+        <button class="modal-close" type="button" onclick="closeModal('postModal')">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CPA / 신청형 자동 폼 모달 -->
+  <div class="modal-backdrop" id="cpaModal" onclick="backdropClose(event, 'cpaModal')">
+    <div class="modal-box">
+      <div class="modal-body">
+        <div class="modal-meta" id="cpaMeta">신청·상담 접수</div>
+        <div class="modal-title" id="cpaTitle"></div>
+        <div class="modal-desc" id="cpaDesc"></div>
+        <form id="cpaForm" onsubmit="submitCpa(event)" style="display:flex;flex-direction:column;gap:8px;">
+          <input class="form-input" id="cpaContact" type="text" placeholder="연락처 (휴대폰 또는 이메일) *" required />
+          <textarea class="form-textarea" id="cpaMemo" placeholder="신청·상담 요청 사항"></textarea>
+          <button class="submit-btn" style="background:#059669;" type="submit">신청·문의 접수하기</button>
+        </form>
+        <div class="modal-meta" id="cpaStatus" style="text-align:center;"></div>
+        <button class="modal-close" type="button" onclick="closeModal('cpaModal')">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. 이벤트 참여 조건 안내 & 포인트 추첨 응모 모달 -->
+  <div class="modal-backdrop" id="eventModal" onclick="backdropClose(event, 'eventModal')">
+    <div class="modal-box">
+      <div class="modal-body">
+        <div class="modal-meta">이벤트 안내방 · 진행중</div>
+        <div class="modal-title">🎁 순금 1돈 추첨 이벤트 참여 안내</div>
+        <div class="modal-desc" id="eventConditionText">
+          • 참여 조건: 본 페이지 링크를 통한 구매·렌탈·신청 정산 확정 실적 또는 활동 포인트(100P) 달성 시 추첨 대상에 포함됩니다.
+          • 추첨 일정: 일정 목표 금액 및 정산 기간 완료 후 대상자 개별 통보 드립니다.
+          • 현재 보유 포인트: 20P (상품 탐색 +5P / 공유 +10P 적립)
+        </div>
+        <form id="raffleForm" onsubmit="submitRaffle(event)" style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+          <input class="form-input" id="raffleUser" type="text" placeholder="응모 확인용 연락처 또는 닉네임 *" required />
+          <button class="submit-btn" id="raffleSubmitBtn" type="submit">100P로 추첨 응모하기</button>
+        </form>
+        <div class="modal-meta" id="raffleStatus" style="text-align:center;"></div>
+        <button class="modal-close" type="button" onclick="closeModal('eventModal')">닫기</button>
       </div>
     </div>
   </div>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbz8gWDYhGszPghQlvhd6FnV9o7EhkJLIixofqnvTsgsV69-z2mH9-pzSbqrW8GKqM-I/exec";
+    // 구글 시트 '웹에 게시(.csv)' 주소 & Apps Script 웹 앱 주소
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTOWlSyJWstb0Yj9dKRxCQN6JfIDFI2SPGJv1SZdM4SsfX09rVtAsx771ohsWF4eN-IM_o46wUeN_IP/pub?gid=0&single=true&output=csv
+";
+    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbz8gWDYhGszPghQlvhd6FnV9o7EhkJLIixofqnvTsgsV69-z2mH9-pzSbqrW8GKqM-I/exec
+";
+    const RAFFLE_THRESHOLD = 100;
+    const DEFAULT_PER_SECTION = 4;
 
-    const CATEGORIES = ["인기.핫템", "생활.일반", "먹거리.건강", "홈서비스", "여행.여가", "기타"];
-    let rawData = [];
-    let expandedCats = {};
-    let currentSlide = 0;
-    let totalSlides = 0;
-    let deferredPrompt = null;
+    const TABS = [
+      { key: "전체", label: "전체" },
+      { key: "인기.핫템", label: "인기.핫템" },
+      { key: "생활.일반", label: "생활.일반" },
+      { key: "먹거리.건강", label: "먹거리.건강" },
+      { key: "홈서비스", label: "홈서비스" },
+      { key: "여행.여가", label: "여행.여가" },
+      { key: "기타", label: "기타" }
+    ];
 
-    // 브라우저의 네이티브 설치 이벤트 가로채기 (PC/안드로이드)
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-    });
+    const CORNERS = ["인기.핫템", "생활.일반", "먹거리.건강", "홈서비스", "여행.여가", "기타"];
 
-    // 원클릭 바로가기 / 앱 설치 실행 (텍스트 안내 대신 브라우저 확인창 바로 띄움)
-    async function triggerNativeInstall() {
-      // 1. 크롬/엣지/안드로이드 네이티브 앱 설치 프롬프트가 준비된 경우
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        const { outcome } = await deferredPrompt.userChoice;
-        if (outcome === 'accepted') deferredPrompt = null;
-        return;
+    const FALLBACK_ITEMS = [
+      {
+        section: "인기템",
+        category: "인기.핫템",
+        platform: "쿠팡",
+        title: "무선 미니 가습기 300ml",
+        price: "19,900원",
+        summary: "건조한 실내 어디든 두기 좋은 저소음 무선 가습기입니다.",
+        url: "https://www.coupang.com",
+        registered_at: "2026-11-30",
+        shorts_url: "https://www.youtube.com/shorts/dQw4w9WgXcQ",
+        image_url: "https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=600&auto=format&fit=crop",
+        item_no: "SHP-1001",
+        form_mode: ""
+      },
+      {
+        section: "최신순",
+        category: "생활.일반",
+        platform: "네이버쇼핑",
+        title: "스텐 진공 텀블러 500ml",
+        price: "14,500원",
+        summary: "출퇴근용 보온·보냉이 오래가는 데일리 텀블러입니다.",
+        url: "https://shopping.naver.com",
+        registered_at: "2026-11-29",
+        shorts_url: "",
+        image_url: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600&auto=format&fit=crop",
+        item_no: "SHP-1002",
+        form_mode: ""
+      },
+      {
+        section: "인기템",
+        category: "먹거리.건강",
+        platform: "카카오톡딜",
+        title: "고당도 제주 감귤 3kg",
+        price: "12,900원",
+        summary: "당도 선별된 겨울 제철 먹거리로 간식용으로 좋습니다.",
+        url: "https://store.kakao.com",
+        registered_at: "2026-11-28",
+        shorts_url: "",
+        image_url: "https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?w=600&auto=format&fit=crop",
+        item_no: "SHP-1003",
+        form_mode: ""
+      },
+      {
+        section: "최신순",
+        category: "홈서비스",
+        platform: "CPA·상담",
+        title: "포장이사 · 정수기 렌탈 무료 견적 신청",
+        price: "맞춤 상담",
+        summary: "이사·렌탈·홈케어 조건을 간편하게 접수해 보세요.",
+        url: "https://www.naver.com",
+        registered_at: "2026-11-27",
+        shorts_url: "",
+        image_url: "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=600&auto=format&fit=crop",
+        item_no: "SHP-1004",
+        form_mode: "Y"
+      },
+      {
+        section: "최신순",
+        category: "여행.여가",
+        platform: "여행제휴",
+        title: "주말 캠핑 · 숙박 특가 모음",
+        price: "특가 진행",
+        summary: "주말 나들이와 여행 일정을 알차게 준비해 보세요.",
+        url: "https://www.naver.com",
+        registered_at: "2026-11-26",
+        shorts_url: "",
+        image_url: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=600&auto=format&fit=crop",
+        item_no: "SHP-1005",
+        form_mode: ""
       }
+    ];
 
-      // 2. 모바일(스마트폰) 자체 공유창 즉시 호출 -> 홈 화면 추가 지원
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: '올인원 파트너스 쇼핑',
-            text: '매일 업데이트되는 특가 & 렌탈 혜택 모음',
-            url: window.location.href,
-          });
-          return;
-        } catch (err) {}
-      }
+    const FALLBACK_POSTS = [
+      { kind: "소식", icon: "📢", title: "파트너스 실시간 핫딜 상품 업데이트 완료", date: "2026-11-30", content: "인기.핫템 및 생활.일반 코너에 최신 특가 상품이 업데이트되었습니다." },
+      { kind: "소식", icon: "⚡", title: "시즌 가전 및 생활용품 한정 프로모션 개시", date: "2026-11-29", content: "시즌 인기 가전과 생활필수품 한정 프로모션이 진행 중입니다." },
+      { kind: "소식", icon: "💡", title: "카드뉴스 요약글 기능이 새롭게 적용되었습니다.", date: "2026-11-28", content: "상품 이미지를 클릭하면 카드뉴스 형식의 요약과 영상을 바로 확인하실 수 있습니다." },
+      { kind: "지식정보", icon: "🛒", title: "제휴 할인 쿠폰 최대로 중복 적용하는 노하우", date: "2026-11-30", content: "장바구니 쿠폰과 카드 즉시할인 혜택을 순서대로 적용해 체감가를 낮추는 방법입니다." },
+      { kind: "지식정보", icon: "🍳", title: "올스텐 조리기구 첫 세척 및 연마제 제거법", date: "2026-11-29", content: "식용유 닦기 → 베이킹소다 세척 → 식초물 끓이기 3단계로 깔끔하게 관리하세요." },
+      { kind: "지식정보", icon: "📦", title: "미개봉 반품 상품 똑똑하게 고르는 가이드", date: "2026-11-28", content: "단순 변심 미개봉 등급 기준과 보증 기간 확인 체크리스트를 정리했습니다." }
+    ];
 
-      // 3. 데스크톱 기본 확인
-      alert("브라우저 메뉴에서 [홈 화면에 추가] 또는 [앱 설치]를 누르시면 바탕화면에 바로 저장됩니다!");
+    let allItems = [];
+    let posts = [...FALLBACK_POSTS];
+    let activeTab = "전체";
+    let searchKeyword = "";
+    let currentShareItem = null;
+    let currentCpaItem = null;
+    const expanded = {};
+    const popularSort = {};
+    let userPoints = Number(localStorage.getItem("myshop_points") || "20");
+
+    function addPoints(pts) {
+      userPoints += pts;
+      localStorage.setItem("myshop_points", String(userPoints));
+      renderPoints();
     }
 
-    function resetToHome(e) {
-      e.preventDefault();
-      document.querySelectorAll(".cat-chip").forEach(b => b.classList.remove("active"));
-      document.querySelector(".cat-chip").classList.add("active");
-      renderSections("전체");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    function renderPoints() {
+      document.getElementById("pointBadge").textContent = `${userPoints}P`;
+      const submitBtn = document.getElementById("raffleSubmitBtn");
+      const condEl = document.getElementById("eventConditionText");
+      if (submitBtn) {
+        submitBtn.disabled = userPoints < RAFFLE_THRESHOLD;
+        submitBtn.textContent = userPoints >= RAFFLE_THRESHOLD
+          ? "100P로 추첨 응모하기"
+          : `100P 달성 시 응모 가능 (현재 ${userPoints}P)`;
+      }
+      if (condEl) {
+        condEl.textContent =
+          `• 참여 조건: 본 페이지 링크를 통한 구매·렌탈·신청 정산 확정 실적 또는 활동 포인트(100P) 달성 시 추첨 대상에 포함됩니다.\n` +
+          `• 추첨 일정: 일정 금액 모이면 추첨 진행! 구매내역 확인 후 정산기간 완료 후 대상자 개별 통보 드립니다.\n` +
+          `• 현재 보유 포인트: ${userPoints}P (상품 탐색 +5P / 공유 +10P 적립)`;
+      }
     }
 
-    // 초고속 즉시 로딩: 브라우저에 저장된 이전 캐시를 0.01초 만에 먼저 띄움
-    async function loadData() {
-      const cached = localStorage.getItem("SHOP_CACHE_DATA");
-      if (cached) {
-        try {
-          rawData = JSON.parse(cached);
-          renderSections("전체"); // 캐시로 즉시 화면 출력 (딜레이 0초)
-        } catch (e) {}
-      }
+    function bookmarkGuide() {
+      alert("브라우저 주소창 옆 별표(★) 또는 Ctrl+D(모바일은 브라우저 메뉴의 북마크/홈 화면 추가)를 누르시면 즐겨찾기에 저장됩니다.");
+    }
 
-      // 백그라운드에서 최신 데이터를 가져와 조용히 업데이트
-      try {
-        const res = await fetch(API_URL);
-        const freshData = await res.json();
-        rawData = freshData;
-        localStorage.setItem("SHOP_CACHE_DATA", JSON.stringify(freshData));
-        renderSections("전체"); // 최신 데이터로 부드럽게 갱신
-      } catch (err) {
-        if (!cached) {
-          document.getElementById("mainContainer").innerHTML = 
-            '<div style="text-align:center; padding:50px 0; color:#94a3b8;">데이터를 불러오는 중입니다...</div>';
+    function handleSearch(val) {
+      searchKeyword = (val || "").trim().toLowerCase();
+      renderSections();
+    }
+
+    function normalizeCategory(rawCat, rawSection) {
+      const c = (rawCat || "").replace(/\s+/g, "").replace(/,/g, ".");
+      if (c.includes("인기") || c.includes("핫템") || c.includes("알뜰")) return "인기.핫템";
+      if (c.includes("생활") || c.includes("일반") || c.includes("쇼핑")) return "생활.일반";
+      if (c.includes("먹거리") || c.includes("건강") || c.includes("식품") || c.includes("전강")) return "먹거리.건강";
+      if (c.includes("홈") || c.includes("렌탈") || c.includes("이사") || c.includes("인테리어") || c.includes("통신")) return "홈서비스";
+      if (c.includes("여행") || c.includes("여가") || c.includes("취미")) return "여행.여가";
+      if (c.includes("기타") || c.includes("cpa")) return "기타";
+      if ((rawSection || "").includes("인기")) return "인기.핫템";
+      return "기타";
+    }
+
+    function isCpaItem(item) {
+      const mode = String(item.form_mode || "").trim().toUpperCase();
+      if (mode === "N") return false;
+      if (["Y", "YES", "TRUE", "1", "폼", "신청", "CPA"].includes(mode)) return true;
+      const text = `${item.category || ""} ${item.platform || ""} ${item.title || ""} ${item.url || ""}`.toLowerCase();
+      return ["cpa", "신청", "상담", "견적", "무료체험", "보험", "대출", "렌탈", "이사", "통신", "인터넷"].some(k => text.includes(k));
+    }
+
+    function parseCSV(csvText) {
+      const lines = csvText.trim().split(/\r?\n/);
+      if (lines.length < 2) return [];
+      const headers = splitCSVLine(lines[0]).map(h => h.trim());
+      return lines.slice(1).map((line, idx) => {
+        const cols = splitCSVLine(line);
+        const row = {};
+        headers.forEach((h, i) => { row[h] = (cols[i] || "").trim(); });
+        row._order = idx;
+        row.item_no = row.item_no || row.id || `SHP-${1001 + idx}`;
+        row._cat = normalizeCategory(row.category, row.section);
+        row._isCpa = isCpaItem(row);
+        row._isPop = (row.section || "").includes("인기") || row._cat === "인기.핫템";
+        row.summary = row.summary || row.price || `${row.title} 추천 정보입니다.`;
+        return row;
+      }).filter(r => r.title && r.url && r.section !== "숨김");
+    }
+
+    function splitCSVLine(line) {
+      const res = [];
+      let cur = "";
+      let q = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (q && line[i + 1] === '"') { cur += '"'; i++; } else { q = !q; }
+        } else if (ch === "," && !q) {
+          res.push(cur); cur = "";
+        } else {
+          cur += ch;
         }
       }
+      res.push(cur);
+      return res;
     }
 
-    function renderSections(targetCat) {
-      const container = document.getElementById("mainContainer");
+    function renderTabs() {
+      const bar = document.getElementById("tabBar");
+      bar.innerHTML = "";
+      TABS.forEach(t => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab-btn" + (t.key === activeTab ? " active" : "");
+        btn.textContent = t.label;
+        btn.onclick = () => {
+          activeTab = t.key;
+          renderTabs();
+          renderSections();
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    function getCornerItems(cornerName) {
+      let list = cornerName === "인기.핫템"
+        ? allItems.filter(i => i._cat === "인기.핫템" || (i.section || "").includes("인기"))
+        : allItems.filter(i => i._cat === cornerName);
+
+      if (searchKeyword) {
+        list = list.filter(i =>
+          `${i.title} ${i.item_no} ${i.summary} ${i.platform}`.toLowerCase().includes(searchKeyword)
+        );
+      }
+
+      if (popularSort[cornerName]) {
+        list = [...list].sort((a, b) => (b._isPop ? 1 : 0) - (a._isPop ? 1 : 0));
+      }
+      return list;
+    }
+
+    function renderSections() {
+      const container = document.getElementById("sectionsContainer");
       container.innerHTML = "";
+      const targets = activeTab === "전체" ? CORNERS : [activeTab];
 
-      const catsToRender = targetCat === "전체" ? CATEGORIES : [targetCat];
-
-      catsToRender.forEach(cat => {
-        const items = rawData.filter(i => (i.category || "").trim() === cat);
-        if (items.length === 0) return;
-
-        const isExpanded = expandedCats[cat] || false;
-        const visibleItems = isExpanded ? items : items.slice(0, 4);
+      targets.forEach(corner => {
+        const items = getCornerItems(corner);
 
         const sec = document.createElement("section");
-        sec.className = "section-wrap";
-        sec.id = "sec-" + cat;
+        sec.className = "category-section";
 
-        sec.innerHTML = `
-          <div class="section-header">
-            <h2 class="section-title">● ${cat}</h2>
-            ${items.length > 4 ? `
-              <button class="btn-more" onclick="toggleExpand('${cat}')">
-                ${isExpanded ? '접기' : `+ 전체보기 (${items.length})`}
-              </button>` : ''}
-          </div>
-          <div class="card-grid">
-            ${visibleItems.map(item => createCardHTML(item)).join('')}
-          </div>
-        `;
+        const head = document.createElement("div");
+        head.className = "section-head";
+
+        const h2 = document.createElement("h2");
+        h2.className = "section-title";
+        h2.innerHTML = `<span class="title-dot"></span>${escapeHtml(corner)}`;
+        head.appendChild(h2);
+
+        const ctrls = document.createElement("div");
+        ctrls.className = "section-controls";
+
+        const isExp = !!expanded[corner] || activeTab !== "전체" || !!searchKeyword;
+        if (activeTab === "전체" && items.length > DEFAULT_PER_SECTION) {
+          const moreBtn = document.createElement("button");
+          moreBtn.type = "button";
+          moreBtn.className = "ctrl-link";
+          moreBtn.textContent = isExp ? "접기" : `전체보기 (${items.length})`;
+          moreBtn.onclick = () => {
+            expanded[corner] = !isExp;
+            renderSections();
+          };
+          ctrls.appendChild(moreBtn);
+          const sep1 = document.createElement("span");
+          sep1.className = "ctrl-sep";
+          sep1.textContent = "|";
+          ctrls.appendChild(sep1);
+        }
+
+        const latestBtn = document.createElement("button");
+        latestBtn.type = "button";
+        latestBtn.className = "ctrl-link" + (!popularSort[corner] ? " active" : "");
+        latestBtn.textContent = "최신순";
+        latestBtn.onclick = () => {
+          popularSort[corner] = false;
+          renderSections();
+        };
+        ctrls.appendChild(latestBtn);
+
+        const sep2 = document.createElement("span");
+        sep2.className = "ctrl-sep";
+        sep2.textContent = "|";
+        ctrls.appendChild(sep2);
+
+        const popBtn = document.createElement("button");
+        popBtn.type = "button";
+        popBtn.className = "ctrl-link" + (popularSort[corner] ? " active" : "");
+        popBtn.textContent = "인기순";
+        popBtn.onclick = () => {
+          popularSort[corner] = true;
+          renderSections();
+        };
+        ctrls.appendChild(popBtn);
+
+        head.appendChild(ctrls);
+        sec.appendChild(head);
+
+        if (items.length === 0) {
+          sec.innerHTML += `<div class="empty-msg">등록된 상품이 없습니다.</div>`;
+          container.appendChild(sec);
+          return;
+        }
+
+        const grid = document.createElement("div");
+        grid.className = "item-grid";
+        const visible = isExp ? items : items.slice(0, DEFAULT_PER_SECTION);
+        visible.forEach(item => grid.appendChild(buildCard(item)));
+        sec.appendChild(grid);
         container.appendChild(sec);
       });
     }
 
-    function createCardHTML(item) {
-      let mediaHTML = "";
-      if (item.video_url && item.video_url.includes("youtube")) {
-        const embedUrl = getYoutubeEmbed(item.video_url);
-        mediaHTML = `<iframe src="${embedUrl}" allowfullscreen></iframe>`;
+    function extractYouTubeEmbed(url) {
+      if (!url) return "";
+      try {
+        const u = new URL(url);
+        if (u.pathname.includes("/shorts/")) return `https://www.youtube.com/embed/${u.pathname.split("/shorts/")[1].split("/")[0]}`;
+        if (u.hostname.includes("youtu.be")) return `https://www.youtube.com/embed/${u.pathname.replace("/", "")}`;
+        const v = u.searchParams.get("v");
+        if (v) return `https://www.youtube.com/embed/${v}`;
+      } catch (e) {}
+      return "";
+    }
+
+    function buildCard(item) {
+      const card = document.createElement("article");
+      card.className = "item-card";
+
+      const thumb = document.createElement("div");
+      thumb.className = "thumb-wrap";
+      thumb.onclick = () => openMediaModal(item);
+
+      if (item.image_url && /^https?:\/\//i.test(item.image_url)) {
+        const img = document.createElement("img");
+        img.className = "thumb-img";
+        img.src = item.image_url;
+        img.alt = item.title;
+        img.loading = "lazy";
+        img.onerror = () => { thumb.innerHTML = `<div class="thumb-placeholder">상세 보기</div>`; };
+        thumb.appendChild(img);
       } else {
-        // 첫 번째 대표 이미지 노출
-        const firstImg = item.image_url ? item.image_url.split(",")[0].trim() : "https://via.placeholder.com/300x300?text=No+Image";
-        mediaHTML = `
-          <img src="${firstImg}" alt="${escapeHtml(item.title)}" onclick="openCardNews(${JSON.stringify(item).replace(/"/g, '&quot;')})">
-          <span class="card-zoom-hint" onclick="openCardNews(${JSON.stringify(item).replace(/"/g, '&quot;')})">🔍 카드뉴스</span>
-        `;
+        thumb.innerHTML = `<div class="thumb-placeholder">상세 보기</div>`;
       }
 
-      const isCPA = item.item_type === "cpa";
-      const actionAttr = isCPA 
-        ? `onclick="openCpaForm('${item.url}')"`
-        : `href="${item.url}" target="_blank"`;
-
-      return `
-        <article class="card">
-          <div class="media-box">${mediaHTML}</div>
-          <div class="card-body">
-            <span class="card-date">${item.registered_at || ""}</span>
-            <h3 class="card-title">${escapeHtml(item.title)}</h3>
-            <span class="card-id">${item.product_id || ""}</span>
-            <a class="btn-action" ${actionAttr}>바로가기 ></a>
-          </div>
-        </article>
-      `;
-    }
-
-    function toggleExpand(cat) {
-      expandedCats[cat] = !expandedCats[cat];
-      const activeCat = document.querySelector(".cat-chip.active").textContent;
-      renderSections(activeCat);
-    }
-
-    function filterCategory(cat, btn) {
-      document.querySelectorAll(".cat-chip").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderSections(cat);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    // 2~3장 다중 이미지 카드뉴스 슬라이더
-    function openCardNews(item) {
-      const track = document.getElementById("sliderTrack");
-      const dots = document.getElementById("sliderDots");
-      track.innerHTML = "";
-      dots.innerHTML = "";
-      currentSlide = 0;
-
-      // 쉼표로 연결된 2~3장의 이미지를 각각 분리
-      let images = (item.image_url || "").split(",").map(s => s.trim()).filter(Boolean);
-      if (images.length === 0) images.push("https://via.placeholder.com/300x300?text=No+Image");
-
-      images.forEach((imgUrl) => {
-        const slide = document.createElement("div");
-        slide.className = "slide-item";
-        slide.innerHTML = `<img src="${imgUrl}" class="slide-img" alt="상세이미지">`;
-        track.appendChild(slide);
-      });
-
-      totalSlides = track.children.length;
-
-      // 이미지가 2장 이상일 때만 좌우 넘김 버튼과 도트 노출
-      document.querySelector(".slider-prev").style.display = totalSlides > 1 ? "flex" : "none";
-      document.querySelector(".slider-next").style.display = totalSlides > 1 ? "flex" : "none";
-
-      for (let i = 0; i < totalSlides; i++) {
-        const dot = document.createElement("div");
-        dot.className = `dot ${i === 0 ? 'active' : ''}`;
-        dots.appendChild(dot);
+      if (extractYouTubeEmbed(item.shorts_url)) {
+        const vTag = document.createElement("span");
+        vTag.className = "video-tag";
+        vTag.textContent = "▶ 영상";
+        thumb.appendChild(vTag);
       }
+      card.appendChild(thumb);
 
-      updateSliderPosition();
+      const dateEl = document.createElement("div");
+      dateEl.className = "item-date";
+      dateEl.textContent = item.registered_at || "";
+      card.appendChild(dateEl);
 
-      document.getElementById("mTitle").textContent = item.title;
-      document.getElementById("mDesc").textContent = item.desc || "상세 특가 및 제휴 혜택을 놓치지 마세요!";
-      
-      const linkBtn = document.getElementById("mLink");
-      if (item.item_type === "cpa") {
-        linkBtn.href = "#";
-        linkBtn.onclick = (e) => { e.preventDefault(); closeModal('cardModal'); openCpaForm(item.url); };
+      const titleEl = document.createElement("div");
+      titleEl.className = "item-title";
+      titleEl.textContent = item.title;
+      card.appendChild(titleEl);
+
+      const codeEl = document.createElement("div");
+      codeEl.className = "item-code";
+      codeEl.textContent = item.item_no || "";
+      card.appendChild(codeEl);
+
+      const sumEl = document.createElement("div");
+      sumEl.className = "item-summary";
+      sumEl.textContent = item.summary || "";
+      card.appendChild(sumEl);
+
+      const btns = document.createElement("div");
+      btns.className = "card-btns";
+
+      const goBtn = document.createElement("button");
+      goBtn.type = "button";
+      goBtn.className = "go-btn" + (item._isCpa ? " cpa-btn" : "");
+      goBtn.textContent = item._isCpa ? "신청폼" : "바로가기";
+      goBtn.onclick = () => onGoClick(item);
+      btns.appendChild(goBtn);
+
+      const shBtn = document.createElement("button");
+      shBtn.type = "button";
+      shBtn.className = "share-btn";
+      shBtn.textContent = "공유";
+      shBtn.onclick = () => openShareModal(item);
+      btns.appendChild(shBtn);
+
+      card.appendChild(btns);
+      return card;
+    }
+
+    function onGoClick(item) {
+      addPoints(5);
+      if (item._isCpa) {
+        currentCpaItem = item;
+        document.getElementById("cpaMeta").textContent = `${item._cat} · ${item.platform || ""} · ${item.item_no || ""}`;
+        document.getElementById("cpaTitle").textContent = item.title;
+        document.getElementById("cpaDesc").textContent = item.summary || "";
+        document.getElementById("cpaStatus").textContent = "";
+        document.getElementById("cpaForm").reset();
+        document.getElementById("cpaModal").classList.add("open");
       } else {
-        linkBtn.href = item.url;
-        linkBtn.onclick = null;
+        window.open(item.url, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    function openMediaModal(item) {
+      addPoints(5);
+      const mediaArea = document.getElementById("mmMediaArea");
+      const ytEmbed = extractYouTubeEmbed(item.shorts_url);
+
+      if (ytEmbed) {
+        mediaArea.innerHTML = `<div class="modal-yt-wrap"><iframe src="${ytEmbed}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+      } else if (item.image_url && /^https?:\/\//i.test(item.image_url)) {
+        mediaArea.innerHTML = `<img class="modal-media-img" src="${escapeAttr(item.image_url)}" alt="${escapeAttr(item.title)}" />`;
+      } else {
+        mediaArea.innerHTML = "";
       }
 
-      document.getElementById("cardModal").classList.add("open");
+      document.getElementById("mmMeta").textContent = `${item._cat} · ${item.registered_at || ""} · ${item.item_no || ""}`;
+      document.getElementById("mmTitle").textContent = item.title;
+      document.getElementById("mmDesc").textContent = `${item.price ? item.price + "\n" : ""}${item.summary || ""}`;
+
+      const goBtn = document.getElementById("mmGoBtn");
+      goBtn.textContent = item._isCpa ? "신청폼 열기" : "바로가기";
+      goBtn.className = "go-btn" + (item._isCpa ? " cpa-btn" : "");
+      goBtn.onclick = () => {
+        closeModal("mediaModal");
+        onGoClick(item);
+      };
+
+      document.getElementById("mmShareBtn").onclick = () => {
+        closeModal("mediaModal");
+        openShareModal(item);
+      };
+
+      document.getElementById("mediaModal").classList.add("open");
     }
 
-    function updateSliderPosition() {
-      const track = document.getElementById("sliderTrack");
-      track.style.transform = `translateX(-${currentSlide * 100}%)`;
-
-      const dots = document.querySelectorAll(".slider-dots .dot");
-      dots.forEach((dot, idx) => {
-        dot.classList.toggle("active", idx === currentSlide);
-      });
+    function openShareModal(item) {
+      currentShareItem = item;
+      document.getElementById("shTitle").textContent = item.title;
+      document.getElementById("shStatus").textContent = "";
+      document.getElementById("shareModal").classList.add("open");
     }
 
-    function prevSlide() {
-      if (currentSlide > 0) currentSlide--;
-      else currentSlide = totalSlides - 1;
-      updateSliderPosition();
+    async function copyShareLink() {
+      if (!currentShareItem) return;
+      try {
+        await navigator.clipboard.writeText(currentShareItem.url);
+      } catch (e) {}
+      addPoints(10);
+      document.getElementById("shStatus").textContent = "링크가 복사되었습니다! (+10P 적립)";
     }
 
-    function nextSlide() {
-      if (currentSlide < totalSlides - 1) currentSlide++;
-      else currentSlide = 0;
-      updateSliderPosition();
+    function shareEmail() {
+      if (!currentShareItem) return;
+      addPoints(10);
+      const subject = encodeURIComponent(`[추천] ${currentShareItem.title}`);
+      const body = encodeURIComponent(`${currentShareItem.title}\n${currentShareItem.summary || ""}\n${currentShareItem.url}`);
+      window.location.href = `mailto:?subject=${subject}&body=${body}`;
     }
 
-    // 모바일 터치 스와이프
-    let startX = 0;
-    const trackEl = document.getElementById("sliderTrack");
-    trackEl.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; }, { passive: true });
-    trackEl.addEventListener("touchend", (e) => {
-      const diffX = startX - e.changedTouches[0].clientX;
-      if (diffX > 40 && totalSlides > 1) nextSlide();
-      else if (diffX < -40 && totalSlides > 1) prevSlide();
-    }, { passive: true });
+    function shareX() {
+      if (!currentShareItem) return;
+      addPoints(10);
+      const text = encodeURIComponent(`${currentShareItem.title} - ${currentShareItem.summary || ""}`);
+      const url = encodeURIComponent(currentShareItem.url);
+      window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, "_blank", "noopener,noreferrer");
+    }
 
-    function openCpaForm(url) {
-      document.getElementById("cpaIframe").src = url;
-      document.getElementById("cpaDirectBtn").href = url;
-      document.getElementById("cpaModal").classList.add("open");
+    function renderPosts() {
+      const newsEl = document.getElementById("newsList");
+      const tipEl = document.getElementById("tipList");
+      newsEl.innerHTML = "";
+      tipEl.innerHTML = "";
+
+      const news = posts.filter(p => (p.kind || "").includes("소식") || (p.kind || "").includes("공지"));
+      const tips = posts.filter(p => !((p.kind || "").includes("소식") || (p.kind || "").includes("공지")));
+
+      (news.length ? news : posts.slice(0, 3)).forEach((p, idx) => newsEl.appendChild(makeHubRow(p, ["📢", "⚡", "💡"][idx % 3])));
+      (tips.length ? tips : posts.slice(3)).forEach((p, idx) => tipEl.appendChild(makeHubRow(p, ["🛒", "🍳", "📦"][idx % 3])));
+    }
+
+    function makeHubRow(post, fallbackIcon) {
+      const row = document.createElement("div");
+      row.className = "hub-row";
+      row.onclick = () => {
+        addPoints(3);
+        document.getElementById("pmMeta").textContent = `${post.kind || "안내"} · ${post.date || ""}`;
+        document.getElementById("pmTitle").textContent = post.title;
+        document.getElementById("pmContent").textContent = post.content;
+        document.getElementById("postModal").classList.add("open");
+      };
+      row.textContent = `${post.icon || fallbackIcon} ${post.title}`;
+      return row;
+    }
+
+    function openEventModal() {
+      renderPoints();
+      document.getElementById("raffleStatus").textContent = "";
+      document.getElementById("raffleForm").reset();
+      document.getElementById("eventModal").classList.add("open");
+    }
+
+    async function submitRaffle(e) {
+      e.preventDefault();
+      if (userPoints < RAFFLE_THRESHOLD) return;
+      const userInfo = document.getElementById("raffleUser").value.trim();
+      userPoints -= RAFFLE_THRESHOLD;
+      localStorage.setItem("myshop_points", String(userPoints));
+      renderPoints();
+
+      const picked = "순금 1돈 추첨 이벤트 응모 완료";
+      if (WEBHOOK_URL) {
+        try {
+          await fetch(WEBHOOK_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "raffle_entry", nickname: userInfo, points: RAFFLE_THRESHOLD, prize: picked })
+          });
+        } catch (err) {}
+      }
+      document.getElementById("raffleStatus").textContent = "응모가 접수되었습니다! 정산 확인 후 개별 안내해 드립니다.";
+    }
+
+    async function submitCpa(e) {
+      e.preventDefault();
+      if (!currentCpaItem) return;
+      const payload = {
+        action: "inquiry",
+        type: "CPA·신청형 접수",
+        target: `${currentCpaItem.title} [${currentCpaItem.item_no || ""}]`,
+        verifyInfo: document.getElementById("cpaMemo").value.trim(),
+        contact: document.getElementById("cpaContact").value.trim(),
+        sourceUrl: currentCpaItem.url
+      };
+      if (!WEBHOOK_URL) {
+        document.getElementById("cpaStatus").textContent = "테스트 모드: WEBHOOK_URL 연결 시 시트에 저장됩니다.";
+        return;
+      }
+      try {
+        await fetch(WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        document.getElementById("cpaForm").reset();
+        document.getElementById("cpaStatus").textContent = "접수가 완료되었습니다!";
+      } catch (err) {
+        document.getElementById("cpaStatus").textContent = "전송 오류가 발생했습니다.";
+      }
     }
 
     function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-      if (id === 'cpaModal') document.getElementById("cpaIframe").src = "";
+      const el = document.getElementById(id);
+      if (id === "mediaModal") {
+        document.getElementById("mmMediaArea").innerHTML = "";
+      }
+      el.classList.remove("open");
     }
 
-    function getYoutubeEmbed(url) {
-      try {
-        if (url.includes("/shorts/")) return `https://www.youtube.com/embed/${url.split("/shorts/")[1].split("?")[0]}`;
-        const u = new URL(url);
-        return `https://www.youtube.com/embed/${u.searchParams.get("v") || u.pathname.replace('/', '')}`;
-      } catch(e) { return url; }
+    function backdropClose(e, id) {
+      if (e.target.id === id) closeModal(id);
     }
 
     function escapeHtml(s) {
-      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
 
-    loadData();
+    function escapeAttr(s) {
+      return String(s).replace(/"/g, "&quot;");
+    }
+
+    async function loadNoticesIfConfigured() {
+      if (!WEBHOOK_URL) return;
+      try {
+        const res = await fetch(`${WEBHOOK_URL}?type=notices`);
+        const json = await res.json();
+        if (json && json.ok && Array.isArray(json.items) && json.items.length > 0) {
+          posts = json.items;
+        }
+      } catch (e) {}
+    }
+
+    async function init() {
+      allItems = FALLBACK_ITEMS.map((item, idx) => ({
+        ...item,
+        _order: idx,
+        _cat: normalizeCategory(item.category, item.section),
+        _isCpa: isCpaItem(item),
+        _isPop: (item.section || "").includes("인기") || normalizeCategory(item.category, item.section) === "인기.핫템"
+      }));
+
+      if (SHEET_CSV_URL) {
+        try {
+          const res = await fetch(SHEET_CSV_URL);
+          const text = await res.text();
+          const parsed = parseCSV(text);
+          if (parsed.length > 0) allItems = parsed;
+        } catch (e) {}
+      }
+
+      await loadNoticesIfConfigured();
+      renderTabs();
+      renderSections();
+      renderPosts();
+      renderPoints();
+    }
+
+    init();
   </script>
 </body>
 </html>

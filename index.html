@@ -332,67 +332,6 @@
     </div>
   </div>
 
-    <!-- 공유 모달 (모바일/PC 중앙 고정 + 카카오톡 공유) -->
-  <div class="modal-backdrop" id="shareModal" onclick="backdropClose(event, 'shareModal')">
-    <div class="modal-box">
-      <div class="modal-body">
-        <div class="modal-meta">제품 공유하기</div>
-        <div class="modal-title" id="shTitle"></div>
-        <div class="full-detail-box" id="shLinkPreview"></div>
-        <div class="modal-actions">
-          <button class="go-btn" style="background:#fee500;color:#191919;" type="button" onclick="shareKakao()">카카오톡 공유</button>
-          <button class="go-btn" type="button" onclick="copyShareLink()">링크 복사</button>
-          <button class="share-btn" type="button" onclick="shareEmail()">이메일</button>
-          <button class="share-btn" type="button" onclick="shareX()">X·소셜</button>
-        </div>
-        <div class="modal-meta" id="shStatus" style="text-align:center;"></div>
-        <button class="modal-close" type="button" onclick="closeModal('shareModal')">닫기</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 소식관 / 지식정보방 / 일상 이야기(댓글 포함) 모달 -->
-  <div class="modal-backdrop" id="postModal" onclick="backdropClose(event, 'postModal')">
-    <div class="modal-box">
-      <div class="modal-body">
-        <div class="modal-meta" id="pmMeta"></div>
-        <div class="modal-title" id="pmTitle"></div>
-        <div class="full-detail-box" id="pmContent"></div>
-
-        <!-- 일상 이야기 선택 시 댓글 영역 표시 -->
-        <div id="dailyCommentSection" style="display:none;margin-top:6px;">
-          <div class="modal-meta" style="font-weight:800;color:#111827;margin-bottom:6px;">💬 댓글 남기기</div>
-          <form id="commentForm" onsubmit="submitComment(event)" style="display:flex;flex-direction:column;gap:6px;">
-            <input class="form-input" id="cmtNick" type="text" placeholder="닉네임 (예: 새벽산책)" required />
-            <input class="form-input" id="cmtText" type="text" placeholder="일상 이야기를 남겨주세요..." required />
-            <button class="submit-btn" type="submit">댓글 등록</button>
-          </form>
-          <div class="comment-list" id="commentList"></div>
-        </div>
-
-        <button class="modal-close" type="button" onclick="closeModal('postModal')">닫기</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- CPA / 신청형 폼 모달 -->
-  <div class="modal-backdrop" id="cpaModal" onclick="backdropClose(event, 'cpaModal')">
-    <div class="modal-box">
-      <div class="modal-body">
-        <div class="modal-meta" id="cpaMeta">신청·상담 접수</div>
-        <div class="modal-title" id="cpaTitle"></div>
-        <div class="full-detail-box" id="cpaDesc"></div>
-        <form id="cpaForm" onsubmit="submitCpa(event)" style="display:flex;flex-direction:column;gap:8px;">
-          <input class="form-input" id="cpaContact" type="text" placeholder="연락처 (휴대폰 또는 이메일) *" required />
-          <textarea class="form-textarea" id="cpaMemo" placeholder="신청·상담 요청 사항"></textarea>
-          <button class="submit-btn" style="background:#059669;" type="submit">신청·문의 접수하기</button>
-        </form>
-        <div class="modal-meta" id="cpaStatus" style="text-align:center;"></div>
-        <button class="modal-close" type="button" onclick="closeModal('cpaModal')">닫기</button>
-      </div>
-    </div>
-  </div>
-  
   <script>
     // ★★★ [필수] 구글 시트 '웹에 게시(.csv)' 주소를 아래 따옴표 안에 넣으세요!
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTiyQxq2SxVT5zIRAvzcggUt9e4vF6TiIOL_mveV2y-vzXwO-VGCw3XryJgTs9equp-WwvN3HLlhYFc/pub?gid=0&single=true&output=csv";
@@ -408,17 +347,6 @@
       { key: "기타", label: "기타" }
     ];
     const CORNERS = ["인기.핫템", "생활.일반", "먹거리.건강", "홈서비스", "여행.여가", "기타"];
-
-        let allItems = [];
-    let posts = [
-      { kind: "소식", title: "파트너스 실시간 특가 상품 안내", date: "2026-12-01", content: "분류별 추천 상품과 카드뉴스를 한눈에 확인하실 수 있습니다." },
-      { kind: "소식", title: "모바일·PC 공유 및 슬라이드 기능 개선", date: "2026-12-01", content: "사진 여러 장과 영상을 좌우 화살표로 넘겨 보실 수 있습니다." },
-      { kind: "지식정보", title: "생활용품·가전 똑똑하게 고르는 체크포인트", date: "2026-12-01", content: "실사용 용량, 사이즈, 사은품 및 반품 조건을 먼저 확인해 보세요." },
-      { kind: "지식정보", title: "집안일 시간을 줄여주는 살림 루틴 팁", date: "2026-12-01", content: "자주 쓰는 물건은 동선 가까운 곳에 두고 주말에 한 번에 정리해 보세요." },
-      { kind: "일상", title: "오늘 점심 뭐 드셨나요? 소소한 일상 나눔", date: "2026-12-01", content: "오늘 하루 있었던 재미있는 일이나 맛있게 먹은 음식을 댓글로 남겨주세요!" },
-      { kind: "일상", title: "주말에 가볍게 다녀오기 좋은 산책·나들이 이야기", date: "2026-12-01", content: "근처 공원이나 카페에서 좋았던 순간을 자유롭게 공유해 주세요." }
-    ];
-
     let allItems = [];
     let activeTab = "전체";
     let searchKeyword = "";
